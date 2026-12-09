@@ -95,17 +95,36 @@ public class WordFinderGame {
     }
 
     private static String evaluateGuess(String guess, String secret) {
-        StringBuilder result = new StringBuilder();
-        for (int i = 0; i < secret.length(); i++) {
-            char c = guess.charAt(i);
-            if (c == secret.charAt(i)) {
-                result.append(c).append("[G] ");
-            } else if (secret.indexOf(c) != -1) {
-                result.append(c).append("[Y] ");
+        int len = secret.length();
+        String[] tokens = new String[len];
+        int[] remainingCounts = new int[26];
+
+        // Pass 1: Mark exact matches [G] and count unmatched secret letters
+        for (int i = 0; i < len; i++) {
+            char g = guess.charAt(i);
+            char s = secret.charAt(i);
+            if (g == s) {
+                tokens[i] = g + "[G]";
             } else {
-                result.append(c).append("[.] ");
+                remainingCounts[s - 'A']++;
             }
         }
-        return result.toString().trim();
+
+        // Pass 2: Mark misplaced matches [Y] only when unmatched copies remain
+        for (int i = 0; i < len; i++) {
+            if (tokens[i] != null) {
+                continue;
+            }
+            char g = guess.charAt(i);
+            int idx = g - 'A';
+            if (remainingCounts[idx] > 0) {
+                tokens[i] = g + "[Y]";
+                remainingCounts[idx]--;
+            } else {
+                tokens[i] = g + "[.]";
+            }
+        }
+
+        return String.join(" ", tokens);
     }
 }
