@@ -1,0 +1,19 @@
+# One 5-letter word per line (# comments and blank lines are ignored)
+APPLE
+BRAIN
+CLOUD
+DANCE
+EAGLE
+FLAME
+GRAPE
+HOUSE
+LIGHT
+MANGO
+OCEAN
+PLANT
+QUEST
+RIVER
+STONE
+TIGER
+WATER
+WORLD
