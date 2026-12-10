@@ -18,7 +18,7 @@ public class WordFinderGame {
     private static final String ANSI_GREEN = "\u001B[32m";
     private static final String ANSI_YELLOW = "\u001B[33m";
 
-    private static final List<String> FALLBACK_WORDS = List.of(
+    static final List<String> FALLBACK_WORDS = List.of(
         "APPLE", "BRAIN", "CLOUD", "DANCE", "EAGLE",
         "FLAME", "GRAPE", "HOUSE", "LIGHT", "MANGO",
         "OCEAN", "PLANT", "QUEST", "RIVER", "STONE",
@@ -75,7 +75,7 @@ public class WordFinderGame {
         return true;
     }
 
-    private static List<String> loadWordBank(Path path) {
+    static List<String> loadWordBank(Path path) {
         if (!Files.isRegularFile(path)) {
             return FALLBACK_WORDS;
         }
@@ -145,7 +145,7 @@ public class WordFinderGame {
         }
     }
 
-    private static String evaluateGuess(String guess, String secret, boolean useColor) {
+    static String evaluateGuess(String guess, String secret, boolean useColor) {
         int len = secret.length();
         String[] tokens = new String[len];
         int[] remainingCounts = new int[26];

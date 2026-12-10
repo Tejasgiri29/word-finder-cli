@@ -20,5 +20,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Compile WordFinderGame
-        run: javac -d out src/WordFinderGame.java
+      - name: Compile WordFinderGame and VerifyGame
+        run: javac -d out src/WordFinderGame.java src/VerifyGame.java
+
+      - name: Run verification checks
+        run: java -cp out VerifyGame
